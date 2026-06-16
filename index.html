@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Backend Engineer — Python / Django</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0B0E14;
+    --panel:#11151F;
+    --panel-2:#151B27;
+    --line:#222B38;
+    --line-2:#2B3645;
+    --text:#E8EAED;
+    --text-dim:#8993A6;
+    --text-faint:#5C6678;
+    --accent:#5EEAD4;
+    --accent-dim:#2C8A7A;
+    --accent-bg:rgba(94,234,212,0.08);
+    --warn:#F0997B;
+    --mono:'JetBrains Mono', monospace;
+    --sans:'Inter', sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--sans);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--accent);color:#06231F;}
+
+  a{color:var(--accent);text-decoration:none;}
+
+  .wrap{max-width:1080px;margin:0 auto;padding:0 32px;}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    background:rgba(11,14,20,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:1080px;margin:0 auto;padding:0 32px;
+    height:64px;display:flex;align-items:center;justify-content:space-between;
+  }
+  .nav-logo{font-family:var(--mono);font-size:14px;color:var(--text);display:flex;align-items:center;gap:8px;}
+  .nav-logo .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent);}
+  .nav-links{display:flex;gap:32px;font-size:13px;font-family:var(--mono);}
+  .nav-links a{color:var(--text-dim);transition:color .2s;}
+  .nav-links a:hover{color:var(--accent);}
+  .nav-links{display:none;}
+  @media(min-width:760px){.nav-links{display:flex;}}
+
+  /* ---------- HERO ---------- */
+  header{
+    padding:160px 0 90px;
+    position:relative;
+    border-bottom:1px solid var(--line);
+  }
+  .eyebrow{
+    font-family:var(--mono);font-size:13px;color:var(--accent);
+    letter-spacing:.5px;margin-bottom:20px;display:flex;align-items:center;gap:10px;
+  }
+  .eyebrow::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 6px var(--accent);}
+  h1{
+    font-family:var(--sans);font-weight:700;
+    font-size:clamp(34px,5.2vw,58px);
+    line-height:1.08;letter-spacing:-0.02em;
+    max-width:780px;margin-bottom:24px;
+  }
+  h1 .hl{color:var(--accent);}
+  .sub{
+    font-size:18px;color:var(--text-dim);max-width:620px;margin-bottom:36px;
+  }
+  .cta-row{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:64px;}
+  .btn{
+    font-family:var(--mono);font-size:13px;padding:12px 22px;border-radius:6px;
+    border:1px solid var(--line-2);transition:all .2s;display:inline-flex;align-items:center;gap:8px;
+  }
+  .btn-primary{background:var(--accent);color:#06231F;border-color:var(--accent);font-weight:700;}
+  .btn-primary:hover{background:#7ff0dc;}
+  .btn-ghost{color:var(--text);}
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent);}
+
+  /* status panel - the signature element */
+  .sysboard{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:10px;
+    overflow:hidden;
+  }
+  .sysboard-head{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:12px 18px;border-bottom:1px solid var(--line);
+    font-family:var(--mono);font-size:12px;color:var(--text-faint);
+  }
+  .sysboard-head .lights{display:flex;gap:6px;}
+  .sysboard-head .lights span{width:9px;height:9px;border-radius:50%;background:var(--line-2);}
+  .sysboard-body{padding:28px;display:grid;grid-template-columns:1fr;gap:0;}
+  @media(min-width:760px){.sysboard-body{grid-template-columns:1.1fr 1fr;}}
+
+  .cluster-diagram{padding:8px 0;}
+  .cluster-row{display:flex;gap:14px;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;}
+  .node{
+    flex:1;min-width:90px;
+    border:1px solid var(--line-2);background:var(--panel-2);
+    border-radius:6px;padding:10px 12px;text-align:center;
+    font-family:var(--mono);font-size:11px;color:var(--text-dim);position:relative;
+  }
+  .node .name{color:var(--text);font-size:12px;display:block;margin-bottom:4px;}
+  .node.live{border-color:var(--accent-dim);}
+  .node.live::after{
+    content:'';position:absolute;top:8px;right:8px;width:6px;height:6px;border-radius:50%;
+    background:var(--accent);box-shadow:0 0 6px var(--accent);
+    animation:pulse 2s infinite;
+  }
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.35;}}
+  .connector{
+    height:18px;display:flex;align-items:center;justify-content:center;
+  }
+  .connector::before{content:'';width:1px;height:100%;background:var(--line-2);}
+
+  .metrics{display:flex;flex-direction:column;gap:14px;padding:20px 0;border-top:1px solid var(--line);margin-top:8px;}
+  @media(min-width:760px){.metrics{border-top:none;border-left:1px solid var(--line);padding:0 0 0 28px;margin-top:0;}}
+  .metric-row{display:flex;justify-content:space-between;align-items:baseline;}
+  .metric-label{font-family:var(--mono);font-size:12px;color:var(--text-faint);}
+  .metric-value{font-family:var(--mono);font-size:20px;font-weight:700;color:var(--text);}
+  .metric-value .unit{font-size:12px;color:var(--text-faint);font-weight:400;}
+  .metric-delta{font-family:var(--mono);font-size:11px;color:var(--accent);}
+  .bar-track{height:5px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:6px;}
+  .bar-fill{height:100%;background:var(--accent);border-radius:3px;}
+
+  /* ---------- SECTION GENERIC ---------- */
+  section{padding:90px 0;border-bottom:1px solid var(--line);}
+  .section-head{margin-bottom:48px;}
+  .section-tag{font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:1px;margin-bottom:10px;}
+  .section-title{font-size:clamp(26px,3.4vw,36px);font-weight:700;letter-spacing:-0.01em;}
+  .section-desc{color:var(--text-dim);max-width:640px;margin-top:14px;font-size:15px;}
+
+  /* ---------- STATS STRIP ---------- */
+  .stats{
+    display:grid;grid-template-columns:repeat(2,1fr);gap:1px;
+    background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;
+  }
+  @media(min-width:760px){.stats{grid-template-columns:repeat(4,1fr);}}
+  .stat{background:var(--panel);padding:28px 22px;}
+  .stat-num{font-family:var(--mono);font-size:30px;font-weight:700;color:var(--accent);}
+  .stat-label{font-size:12px;color:var(--text-dim);margin-top:6px;}
+
+  /* ---------- PROJECTS ---------- */
+  .project{
+    border:1px solid var(--line);border-radius:10px;background:var(--panel);
+    margin-bottom:24px;overflow:hidden;
+  }
+  .project-head{
+    padding:22px 26px;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;
+    flex-wrap:wrap;border-bottom:1px solid var(--line);cursor:pointer;
+  }
+  .project-head:hover{background:var(--panel-2);}
+  .project-title-group{display:flex;align-items:center;gap:14px;}
+  .project-index{font-family:var(--mono);font-size:13px;color:var(--text-faint);}
+  .project-title{font-size:18px;font-weight:600;}
+  .project-tags{display:flex;gap:8px;flex-wrap:wrap;}
+  .tag{
+    font-family:var(--mono);font-size:11px;color:var(--accent);background:var(--accent-bg);
+    border:1px solid var(--accent-dim);padding:4px 10px;border-radius:20px;
+  }
+  .chevron{font-family:var(--mono);color:var(--text-faint);transition:transform .25s;font-size:14px;align-self:center;}
+  .project.open .chevron{transform:rotate(180deg);}
+  .project-body{
+    max-height:0;overflow:hidden;transition:max-height .35s ease;
+  }
+  .project.open .project-body{max-height:1400px;}
+  .project-body-inner{padding:26px;}
+  .project-grid{display:grid;grid-template-columns:1fr;gap:28px;}
+  @media(min-width:760px){.project-grid{grid-template-columns:1fr 1fr;}}
+  .project-col-title{font-family:var(--mono);font-size:12px;color:var(--text-faint);letter-spacing:.5px;margin-bottom:12px;}
+  .project-list{list-style:none;display:flex;flex-direction:column;gap:10px;}
+  .project-list li{font-size:14px;color:var(--text-dim);padding-left:16px;position:relative;}
+  .project-list li::before{content:'›';position:absolute;left:0;color:var(--accent);font-weight:700;}
+  .arch-line{
+    display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;
+    color:var(--text-dim);background:var(--panel-2);border:1px solid var(--line-2);
+    padding:10px 14px;border-radius:6px;margin-bottom:8px;flex-wrap:wrap;
+  }
+  .arch-line .arrow{color:var(--accent-dim);}
+  .stack-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;}
+  .pill{font-family:var(--mono);font-size:11px;color:var(--text-dim);background:var(--panel-2);border:1px solid var(--line-2);padding:5px 10px;border-radius:5px;}
+
+  /* ---------- SKILLS ---------- */
+  .skills-grid{display:grid;grid-template-columns:1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;}
+  @media(min-width:700px){.skills-grid{grid-template-columns:1fr 1fr;}}
+  .skill-block{background:var(--panel);padding:24px 26px;}
+  .skill-block-title{font-family:var(--mono);font-size:12px;color:var(--accent);margin-bottom:14px;letter-spacing:.5px;}
+  .skill-tags{display:flex;flex-wrap:wrap;gap:8px;}
+
+  /* ---------- TIMELINE ---------- */
+  .timeline{position:relative;padding-left:28px;}
+  .timeline::before{content:'';position:absolute;left:5px;top:6px;bottom:6px;width:1px;background:var(--line-2);}
+  .tl-item{position:relative;margin-bottom:36px;}
+  .tl-item:last-child{margin-bottom:0;}
+  .tl-item::before{
+    content:'';position:absolute;left:-28px;top:4px;width:11px;height:11px;border-radius:50%;
+    background:var(--bg);border:2px solid var(--accent);
+  }
+  .tl-role{font-size:16px;font-weight:600;}
+  .tl-meta{font-family:var(--mono);font-size:12px;color:var(--text-faint);margin:4px 0 10px;}
+  .tl-desc{font-size:14px;color:var(--text-dim);max-width:600px;}
+
+  /* ---------- FOOTER / CONTACT ---------- */
+  footer{padding:80px 0 60px;}
+  .contact-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px;}
+  .contact-card{
+    flex:1;min-width:160px;max-width:100%;border:1px solid var(--line);background:var(--panel);
+    border-radius:8px;padding:16px 18px;font-family:var(--mono);font-size:13px;
+    transition:border-color .2s;display:block;overflow-wrap:anywhere;word-break:break-word;
+  }
+  .contact-card:hover{border-color:var(--accent-dim);}
+  .contact-card .k{color:var(--text-faint);font-size:11px;display:block;margin-bottom:6px;}
+  .foot-bottom{margin-top:60px;padding-top:24px;border-top:1px solid var(--line);
+    font-family:var(--mono);font-size:12px;color:var(--text-faint);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+
+  @media(max-width:600px){
+    header{padding:140px 0 60px;}
+    .wrap{padding:0 20px;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo"><span class="dot"></span>backend.engineer</div>
+    <div class="nav-links">
+      <a href="#systems">systems</a>
+      <a href="#stack">stack</a>
+      <a href="#experience">experience</a>
+      <a href="#contact">contact</a>
+    </div>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap">
+    <div class="eyebrow">status: open to new opportunities</div>
+    <h1>I build backend systems that <span class="hl">don't fall over</span> at scale.</h1>
+    <p class="sub">Python backend engineer — 3+ years architecting horizontally-scaled microservice platforms, cutting API latency by up to 97%, and shipping AI-integrated products end to end.</p>
+    <div class="cta-row">
+      <a href="#systems" class="btn btn-primary">view systems ↓</a>
+      <a href="#contact" class="btn btn-ghost">get in touch</a>
+    </div>
+
+    <div class="sysboard">
+      <div class="sysboard-head">
+        <span>recruitment-platform — cluster topology</span>
+      </div>
+      <div class="sysboard-body">
+        <div class="cluster-diagram">
+          <div class="cluster-row">
+            <div class="node live"><span class="name">org cluster</span>autoscaled</div>
+            <div class="node live"><span class="name">agency cluster</span>autoscaled</div>
+            <div class="node live"><span class="name">institution cluster</span>autoscaled</div>
+          </div>
+          <div class="connector"></div>
+          <div class="cluster-row">
+            <div class="node"><span class="name">flask · AI svc</span>scoring / NLP</div>
+            <div class="node"><span class="name">livekit svc</span>interviews</div>
+            <div class="node"><span class="name">judge0 svc</span>code exec</div>
+          </div>
+          <div class="connector"></div>
+          <div class="cluster-row">
+            <div class="node"><span class="name">postgresql</span>relational</div>
+            <div class="node"><span class="name">mongodb</span>documents</div>
+          </div>
+        </div>
+        <div class="metrics">
+          <div>
+            <div class="metric-row">
+              <span class="metric-label">jobs page latency</span>
+              <span class="metric-delta">-96.97%</span>
+            </div>
+            <div class="metric-row"><span class="metric-value">303<span class="unit">ms</span></span><span class="metric-label" style="text-decoration:line-through;color:var(--text-faint)">10,000ms</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:3%"></div></div>
+          </div>
+          <div>
+            <div class="metric-row">
+              <span class="metric-label">applicants page latency</span>
+              <span class="metric-delta">-94.84%</span>
+            </div>
+            <div class="metric-row"><span class="metric-value">348<span class="unit">ms</span></span><span class="metric-label" style="text-decoration:line-through;color:var(--text-faint)">6,750ms</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:5%"></div></div>
+          </div>
+          <div>
+            <div class="metric-row">
+              <span class="metric-label">records served</span>
+              <span class="metric-value" style="font-size:16px">30,000+</span>
+            </div>
+          </div>
+          <div>
+            <div class="metric-row">
+              <span class="metric-label">async ops offloaded</span>
+              <span class="metric-value" style="font-size:16px">15+</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="systems">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-tag">// 01 — systems built</div>
+      <h2 class="section-title">Seven production platforms, end to end</h2>
+      <p class="section-desc">From architecture to deployment — each system below is something I designed, built, and operated in production, not just contributed to.</p>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="stat-num">7</div><div class="stat-label">production systems shipped</div></div>
+      <div class="stat"><div class="stat-num">97%</div><div class="stat-label">max latency reduction</div></div>
+      <div class="stat"><div class="stat-num">3</div><div class="stat-label">independent scaling clusters</div></div>
+      <div class="stat"><div class="stat-num">5</div><div class="stat-label">concurrent scraping threads</div></div>
+    </div>
+
+    <div style="height:36px"></div>
+
+    <!-- PROJECT 1 -->
+    <div class="project open">
+      <div class="project-head" onclick="this.parentElement.classList.toggle('open')">
+        <div class="project-title-group">
+          <span class="project-index">01</span>
+          <div>
+            <div class="project-title">AI-powered recruitment & applicant tracking platform</div>
+            <div class="project-tags"><span class="tag">microservices</span><span class="tag">horizontal scaling</span><span class="tag">websockets</span></div>
+          </div>
+        </div>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="project-body">
+        <div class="project-body-inner">
+          <div class="project-grid">
+            <div>
+              <div class="project-col-title">architecture</div>
+              <div class="arch-line">org cluster <span class="arrow">→</span> autoscaling group <span class="arrow">→</span> shared data layer</div>
+              <div class="arch-line">agency cluster <span class="arrow">→</span> autoscaling group <span class="arrow">→</span> shared data layer</div>
+              <div class="arch-line">institution cluster <span class="arrow">→</span> autoscaling group <span class="arrow">→</span> shared data layer</div>
+              <p style="font-size:13px;color:var(--text-faint);margin-top:10px">Three flows scale independently — a traffic spike on one cluster never touches the others.</p>
+            </div>
+            <div>
+              <div class="project-col-title">what I built</div>
+              <ul class="project-list">
+                <li>Dedicated Flask microservice for AI inference — resume scoring, job recommendations, competency matching, interview analysis</li>
+                <li>Real-time interview pipeline on Django Channels + LiveKit, streaming analysis during live video sessions</li>
+                <li>In-platform coding assessments via a dedicated Judge0 microservice</li>
+                <li>Multi-gateway payments — Stripe, PayPal, PayU — plus LinkedIn job syndication and WhatsApp/Telegram candidate messaging</li>
+              </ul>
+            </div>
+          </div>
+          <div class="stack-pills">
+            <span class="pill">Django REST Framework</span><span class="pill">Flask</span><span class="pill">PostgreSQL</span><span class="pill">MongoDB</span><span class="pill">Celery</span><span class="pill">Redis</span><span class="pill">Django Channels</span><span class="pill">LiveKit</span><span class="pill">Judge0</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECT 2 -->
+    <div class="project">
+      <div class="project-head" onclick="this.parentElement.classList.toggle('open')">
+        <div class="project-title-group">
+          <span class="project-index">02</span>
+          <div>
+            <div class="project-title">Onboarding management platform</div>
+            <div class="project-tags"><span class="tag">workflow automation</span><span class="tag">system integration</span></div>
+          </div>
+        </div>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="project-body">
+        <div class="project-body-inner">
+          <div class="project-grid">
+            <div>
+              <div class="project-col-title">how it works</div>
+              <ul class="project-list">
+                <li>Admin flow — one administrator per organization manages onboarding configuration and review</li>
+                <li>Candidate flow — guided document upload, personal info, and skills capture after selection</li>
+              </ul>
+            </div>
+            <div>
+              <div class="project-col-title">what I built</div>
+              <ul class="project-list">
+                <li>Seamless handoff from the recruitment platform — selected candidate profiles flow directly into onboarding with no manual re-entry</li>
+                <li>Structured document collection and verification workflow</li>
+                <li>Centralized profile record covering personal information and skills data</li>
+              </ul>
+            </div>
+          </div>
+          <div class="stack-pills">
+            <span class="pill">Django REST Framework</span><span class="pill">PostgreSQL</span><span class="pill">MongoDB</span><span class="pill">Redis</span><span class="pill">Celery</span><span class="pill">Celery Beat</span><span class="pill">REST APIs</span><span class="pill">RBAC</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECT 3 -->
+    <div class="project">
+      <div class="project-head" onclick="this.parentElement.classList.toggle('open')">
+        <div class="project-title-group">
+          <span class="project-index">03</span>
+          <div>
+            <div class="project-title">AI-driven psychometric assessment platform</div>
+            <div class="project-tags"><span class="tag">AI scoring</span><span class="tag">data modeling</span></div>
+          </div>
+        </div>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="project-body">
+        <div class="project-body-inner">
+          <div class="project-grid">
+            <div>
+              <div class="project-col-title">how it works</div>
+              <ul class="project-list">
+                <li>Admin flow — one administrator per organization configures and reviews assessments</li>
+                <li>Candidate flow — structured psychometric questions delivered through a guided exam experience</li>
+                <li>Responses scored automatically against two established models</li>
+              </ul>
+            </div>
+            <div>
+              <div class="project-col-title">models integrated</div>
+              <ul class="project-list">
+                <li>16PF — Sixteen Personality Factor model</li>
+                <li>Big Five (OCEAN) — five-dimension trait model</li>
+                <li>Structured evaluation graphs generated per candidate for organization review</li>
+              </ul>
+            </div>
+          </div>
+          <div class="stack-pills">
+            <span class="pill">Django REST Framework</span><span class="pill">PostgreSQL</span><span class="pill">AI scoring pipeline</span><span class="pill">RBAC</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECT 4 -->
+    <div class="project">
+      <div class="project-head" onclick="this.parentElement.classList.toggle('open')">
+        <div class="project-title-group">
+          <span class="project-index">04</span>
+          <div>
+            <div class="project-title">Society management platform — 5 user roles</div>
+            <div class="project-tags"><span class="tag">RBAC</span><span class="tag">payments</span><span class="tag">real-time chat & video</span></div>
+          </div>
+        </div>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="project-body">
+        <div class="project-body-inner">
+          <div class="project-grid">
+            <div>
+              <div class="project-col-title">roles & permissions</div>
+              <ul class="project-list">
+                <li>Admin — full control: billing, elections, staff scheduling</li>
+                <li>Resident — payments, polls, complaints, visitor permissions</li>
+                <li>Guard — entry/exit logging</li>
+                <li>Service provider — job assignments</li>
+                <li>Staff — schedule visibility</li>
+              </ul>
+            </div>
+            <div>
+              <div class="project-col-title">what I built</div>
+              <ul class="project-list">
+                <li>Custom RBAC permission layer on top of DRF permission classes — built from zero, not a library default</li>
+                <li>In-app real-time chat and video calling so Residents, Guards, Service Providers, and Staff communicate without exposing personal phone numbers</li>
+                <li>Razorpay billing, automated invoicing, election/opinion polls, surveys, scheduled meetings, and digital society notices — all via Celery Beat</li>
+                <li>Home Away mode — remote resident control over visitor, delivery, and parcel access at the gate, with granular leave-at-gate permissions</li>
+                <li>Real-time push notifications at scale via Firebase Cloud Messaging</li>
+              </ul>
+            </div>
+          </div>
+          <div class="stack-pills">
+            <span class="pill">Django REST Framework</span><span class="pill">PostgreSQL</span><span class="pill">Razorpay</span><span class="pill">RabbitMQ</span><span class="pill">Celery Beat</span><span class="pill">Firebase Cloud Messaging</span><span class="pill">LiveKit</span><span class="pill">RBAC</span><span class="pill">WebRTC / Real-Time Chat</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECT 5 -->
+    <div class="project">
+      <div class="project-head" onclick="this.parentElement.classList.toggle('open')">
+        <div class="project-title-group">
+          <span class="project-index">05</span>
+          <div>
+            <div class="project-title">High-throughput e-commerce web scraping pipeline</div>
+            <div class="project-tags"><span class="tag">concurrency</span><span class="tag">data pipeline</span></div>
+          </div>
+        </div>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="project-body">
+        <div class="project-body-inner">
+          <div class="project-grid">
+            <div>
+              <div class="project-col-title">the problem</div>
+              <p style="font-size:14px;color:var(--text-dim)">Large-scale product card data needed to be extracted fast for a pricing and inventory intelligence pipeline — single-threaded scraping wasn't going to cut it.</p>
+            </div>
+            <div>
+              <div class="project-col-title">what I built</div>
+              <ul class="project-list">
+                <li>5 concurrent scraping threads running on E2E servers</li>
+                <li>Resilient logic for dynamic pagination and anti-bot measures</li>
+                <li>Normalization layer cleaning and structuring data before load</li>
+              </ul>
+            </div>
+          </div>
+          <div class="stack-pills">
+            <span class="pill">Python</span><span class="pill">multithreading</span><span class="pill">E2E servers</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECT 6 -->
+    <div class="project">
+      <div class="project-head" onclick="this.parentElement.classList.toggle('open')">
+        <div class="project-title-group">
+          <span class="project-index">06</span>
+          <div>
+            <div class="project-title">Support ticketing system</div>
+            <div class="project-tags"><span class="tag">workflow automation</span><span class="tag">SLA management</span></div>
+          </div>
+        </div>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="project-body">
+        <div class="project-body-inner">
+          <ul class="project-list">
+            <li>Ticket routing, prioritization, status tracking, and resolution workflows replacing ad-hoc issue tracking with a structured system</li>
+            <li>SLA (Service Level Agreement) management — automated tracking of response and resolution time targets per ticket priority, with breach alerts and escalation triggers</li>
+          </ul>
+          <div class="stack-pills">
+            <span class="pill">Django REST Framework</span><span class="pill">PostgreSQL</span><span class="pill">Redis</span><span class="pill">Celery</span><span class="pill">Celery Beat</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECT 7 -->
+    <div class="project">
+      <div class="project-head" onclick="this.parentElement.classList.toggle('open')">
+        <div class="project-title-group">
+          <span class="project-index">07</span>
+          <div>
+            <div class="project-title">Product showcase platform</div>
+            <div class="project-tags"><span class="tag">sales enablement</span></div>
+          </div>
+        </div>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="project-body">
+        <div class="project-body-inner">
+          <p style="font-size:14px;color:var(--text-dim);max-width:600px">Built a unified showcase portal to demonstrate the full product suite through a single sales-facing interface, enabling prospects to explore platform capabilities without switching between separate environments.</p>
+          <div class="stack-pills">
+            <span class="pill">Django REST Framework</span><span class="pill">PostgreSQL</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="stack">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-tag">// 02 — stack</div>
+      <h2 class="section-title">Tools I reach for</h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-block">
+        <div class="skill-block-title">languages & frameworks</div>
+        <div class="skill-tags">
+          <span class="pill">Python</span><span class="pill">Django</span><span class="pill">DRF</span><span class="pill">Flask</span><span class="pill">REST APIs</span><span class="pill">WebSockets</span><span class="pill">Microservices</span>
+        </div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-block-title">databases</div>
+        <div class="skill-tags">
+          <span class="pill">PostgreSQL</span><span class="pill">MongoDB</span><span class="pill">MySQL</span><span class="pill">SQLite</span><span class="pill">Redis</span><span class="pill">Neo4j</span>
+        </div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-block-title">async & real-time</div>
+        <div class="skill-tags">
+          <span class="pill">Celery</span><span class="pill">Celery Beat</span><span class="pill">RabbitMQ</span><span class="pill">Django Channels</span><span class="pill">LiveKit</span><span class="pill">FCM</span>
+        </div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-block-title">auth & payments</div>
+        <div class="skill-tags">
+          <span class="pill">OAuth 2.0</span><span class="pill">JWT</span><span class="pill">RBAC</span><span class="pill">Stripe</span><span class="pill">PayPal</span><span class="pill">PayU</span><span class="pill">Razorpay</span>
+        </div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-block-title">cloud & devops</div>
+        <div class="skill-tags">
+          <span class="pill">Docker</span><span class="pill">Nginx</span><span class="pill">Gunicorn</span><span class="pill">Linux</span><span class="pill">Git</span><span class="pill">GitLab CI/CD</span><span class="pill">Azure Blob</span><span class="pill">Oracle Object Storage</span>
+        </div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-block-title">integrations</div>
+        <div class="skill-tags">
+          <span class="pill">WhatsApp Meta API</span><span class="pill">Telegram Bot API</span><span class="pill">LinkedIn API</span><span class="pill">Judge0</span><span class="pill">Zammad</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-tag">// 03 — experience</div>
+      <h2 class="section-title">Where I've worked</h2>
+    </div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-role">Backend Developer — Aptagrim Pvt Ltd</div>
+        <div class="tl-meta">Hyderabad · Feb 2023 – Present</div>
+        <div class="tl-desc">Owned architecture and delivery across 7 production systems — performance optimization, microservice design, AI integration, and DevOps. Recipient of the Best Performer Award for end-to-end ownership of business-critical systems.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-role">Python Developer Intern — Rehlat (Hotel Booking Platform)</div>
+        <div class="tl-meta">Hyderabad · Jul 2022 – Dec 2022</div>
+        <div class="tl-desc">Built Django-based supplier booking workflows and dynamic pricing engines with markup/strike-up logic; implemented OAuth 2.0 across MySQL and MongoDB.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-role">Python Developer Intern — Workflow by Alyte Inc</div>
+        <div class="tl-meta">New York, Remote · May 2022 – Jun 2022</div>
+        <div class="tl-desc">Developed Flask modules for auth, profile management, and admin dashboards with SQLite; produced technical documentation and sequence diagrams.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="section-tag">// 04 — contact</div>
+    <h2 class="section-title">Let's talk backend</h2>
+    <p class="section-desc">Open to backend engineering roles — happy to walk through any of the systems above in more depth.</p>
+    <div class="contact-row">
+      <a class="contact-card" href="mailto:patilankita2306@gmail.com"><span class="k">email</span>patilankita2306@gmail.com</a>
+      <a class="contact-card" href="https://www.linkedin.com/in/patil-ankita-267949236/" target="_blank" rel="noopener"><span class="k">linkedin</span>linkedin.com/in/patil-ankita-267949236/</a>
+      <div class="contact-card"><span class="k">phone</span>+91-7709518884</div>
+      <div class="contact-card"><span class="k">location</span>Hyderabad, India</div>
+    </div>
+    <div class="foot-bottom">
+      <span>backend by trade, frontend by necessity</span>
+      <span>last deployed: 2026</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
