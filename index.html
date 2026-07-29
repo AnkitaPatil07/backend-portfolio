@@ -327,7 +327,7 @@
       <div class="stat"><div class="stat-num">7</div><div class="stat-label">production systems shipped</div></div>
       <div class="stat"><div class="stat-num">97%</div><div class="stat-label">max latency reduction</div></div>
       <div class="stat"><div class="stat-num">3</div><div class="stat-label">independent scaling clusters</div></div>
-      <div class="stat"><div class="stat-num">5</div><div class="stat-label">concurrent scraping threads</div></div>
+      <div class="stat"><div class="stat-num">5</div><div class="stat-label">concurrent processes (multiprocessing)</div></div>
     </div>
 
     <div style="height:36px"></div>
@@ -357,7 +357,7 @@
             <div>
               <div class="project-col-title">what I built</div>
               <ul class="project-list">
-                <li>Dedicated Flask microservice for AI inference — resume scoring, job recommendations, competency matching, interview analysis</li>
+                <li>Dedicated Flask/FastAPI microservice for AI inference — resume scoring, job recommendations, competency matching, interview analysis</li>
                 <li>Real-time interview pipeline on Django Channels + LiveKit, streaming analysis during live video sessions</li>
                 <li>In-platform coding assessments via a dedicated Judge0 microservice</li>
                 <li>Multi-gateway payments — Stripe, PayPal, PayU — plus LinkedIn job syndication and WhatsApp/Telegram candidate messaging</li>
@@ -365,7 +365,7 @@
             </div>
           </div>
           <div class="stack-pills">
-            <span class="pill">Django REST Framework</span><span class="pill">Flask</span><span class="pill">PostgreSQL</span><span class="pill">MongoDB</span><span class="pill">Celery</span><span class="pill">Redis</span><span class="pill">Django Channels</span><span class="pill">LiveKit</span><span class="pill">Judge0</span>
+            <span class="pill">Django REST Framework</span><span class="pill">Flask</span><span class="pill">FastAPI</span><span class="pill">PostgreSQL</span><span class="pill">MongoDB</span><span class="pill">Celery</span><span class="pill">Redis</span><span class="pill">Django Channels</span><span class="pill">LiveKit</span><span class="pill">Judge0</span>
           </div>
         </div>
       </div>
@@ -491,7 +491,7 @@
       </div>
     </div>
 
-    <!-- PROJECT 5 -->
+    <!-- PROJECT 5
     <div class="project">
       <div class="project-head" onclick="this.parentElement.classList.toggle('open')">
         <div class="project-title-group">
@@ -521,6 +521,41 @@
           </div>
           <div class="stack-pills">
             <span class="pill">Python</span><span class="pill">multithreading</span><span class="pill">E2E servers</span>
+          </div>
+        </div>
+      </div>
+    </div> -->
+
+    <!-- PROJECT 5 -->
+    <div class="project">
+      <div class="project-head" onclick="this.parentElement.classList.toggle('open')">
+        <div class="project-title-group">
+          <span class="project-index">05</span>
+          <div>
+            <div class="project-title">High-throughput e-commerce web scraping pipeline</div>
+            <div class="project-tags"><span class="tag">concurrency</span><span class="tag">data pipeline</span></div>
+          </div>
+        </div>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="project-body">
+        <div class="project-body-inner">
+          <div class="project-grid">
+            <div>
+              <div class="project-col-title">the problem</div>
+              <p style="font-size:14px;color:var(--text-dim)">Large-scale product card data needed to be extracted fast for a pricing and inventory intelligence pipeline — single-process scraping wasn't going to cut it.</p>
+            </div>
+            <div>
+              <div class="project-col-title">what I built</div>
+              <ul class="project-list">
+                <li>5 concurrent scraping processes (multiprocessing) running on E2E servers</li>
+                <li>Resilient logic for dynamic pagination and anti-bot measures</li>
+                <li>Normalization layer cleaning and structuring data before load</li>
+              </ul>
+            </div>
+          </div>
+          <div class="stack-pills">
+            <span class="pill">Python</span><span class="pill">multiprocessing</span><span class="pill">E2E servers</span>
           </div>
         </div>
       </div>
@@ -586,7 +621,7 @@
       <div class="skill-block">
         <div class="skill-block-title">languages & frameworks</div>
         <div class="skill-tags">
-          <span class="pill">Python</span><span class="pill">Django</span><span class="pill">DRF</span><span class="pill">Flask</span><span class="pill">REST APIs</span><span class="pill">WebSockets</span><span class="pill">Microservices</span>
+          <span class="pill">Python</span><span class="pill">Django</span><span class="pill">DRF</span><span class="pill">Flask</span><span class="pill">FastAPI</span><span class="pill">REST APIs</span><span class="pill">WebSockets</span><span class="pill">Microservices</span>
         </div>
       </div>
       <div class="skill-block">
@@ -610,7 +645,7 @@
       <div class="skill-block">
         <div class="skill-block-title">cloud & devops</div>
         <div class="skill-tags">
-          <span class="pill">Docker</span><span class="pill">Nginx</span><span class="pill">Gunicorn</span><span class="pill">Linux</span><span class="pill">Git</span><span class="pill">GitLab CI/CD</span><span class="pill">Azure Blob</span><span class="pill">Oracle Object Storage</span>
+          <span class="pill">Docker</span><span class="pill">Nginx</span><span class="pill">Gunicorn</span><span class="pill">Linux</span><span class="pill">Git</span><span class="pill">GitLab CI/CD</span><span class="pill">Azure</span><span class="pill">Oracle Object Storage</span>
         </div>
       </div>
       <div class="skill-block">
